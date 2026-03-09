@@ -61,13 +61,13 @@ class SambaSettings(BaseModel):
 
 class LdapSettings(BaseModel):
     # 你的 AD DC 机器 IP（Ubuntu 这台）
-    host: str = os.getenv("LDAP_HOST", "10.211.55.10")
+    host: str = os.getenv("LDAP_HOST", "127.0.0.1")
 
     # AD 的 LDAP：389（LDAP）/ 636（LDAPS）
-    port: int = int(os.getenv("LDAP_PORT", "389"))
+    port: int = int(os.getenv("LDAP_PORT", "636"))
 
     # 是否使用 SSL（LDAPS 636）
-    use_ssl: bool = _bool(os.getenv("LDAP_USE_SSL"), default=False)
+    use_ssl: bool = _bool(os.getenv("LDAP_USE_SSL"), default=True)
 
     # StartTLS（通常是 389 上升级加密；和 use_ssl 二选一）
     # 兼容 LDAP_STARTTLS / LDAP_START_TLS 两种写法
@@ -80,13 +80,13 @@ class LdapSettings(BaseModel):
     tls_skip_verify: bool = _bool(os.getenv("LDAP_TLS_SKIP_VERIFY"), default=True)
 
     # AD bind 用户（你现在用的是 UPN）
-    bind_user: str = os.getenv("LDAP_BIND_USER", "Administrator@EVMS.BSTU.EDU")
+    bind_user: str = os.getenv("LDAP_BIND_USER", "CN=Administrator,CN=Users,DC=tree,DC=local")
 
     # 部署时用环境变量注入（不要写死）
-    bind_password: str = os.getenv("LDAP_BIND_PASSWORD", "")
+    bind_password: str = os.getenv("LDAP_BIND_PASSWORD", "Admin123")
 
     # 根 DN
-    base_dn: str = os.getenv("LDAP_BASE_DN", "DC=evms,DC=bstu,DC=edu")
+    base_dn: str = os.getenv("LDAP_BASE_DN", "DC=tree,DC=local")
 
     def normalized(self) -> "LdapSettings":
         """
